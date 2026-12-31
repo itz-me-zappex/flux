@@ -62,10 +62,27 @@ exec_on_event(){
     return 0
   fi
 
+  # Figure out with whether spawn shell or not
+  local local_get_realpath_result
+  get_realpath "$local_event_command"
+  if [[ -f "$local_get_realpath_result" &&
+        -x "$local_get_realpath_result" ]]; then
+    # Do not spawn shell if command is path to executable
+    local local_event_command="$local_get_realpath_result"
+  else
+    # Do not spawn shell if command is executable in '$PATH'
+    if [[ "$(LC_ALL=C type -a "$local_event_command" 2>/dev/null)" != *' is /'* ]]; then
+      local local_spawn_shell='1'
+      local local_command_executed_via='via shell '
+    fi
+  fi
+
   # Run command separately from daemon in background
-  # TODO: spawn shell only when needed
-  # I.e. if no file with '$local_event_command' name & not in '$PATH'
-  nohup setsid bash -c "$local_event_command" > /dev/null 2>&1 &
+  if [[ -z "$local_spawn_shell" ]]; then
+    nohup setsid "$local_event_command" > /dev/null 2>&1 &
+  else
+    nohup setsid bash -c "$local_event_command" > /dev/null 2>&1 &
+  fi
   disown "$!" > /dev/null 2>&1
 
   if [[ -n "$verbose" ]]; then
@@ -85,9 +102,9 @@ exec_on_event(){
 
     # Notify user about execution
     if [[ "$local_command_type" == 'default' ]]; then
-      message --verbose "${local_event_type^} command ($local_expanded_command) ($local_section) executed $local_end_of_msg."
+      message --verbose "${local_event_type^} command ($local_expanded_command) ($local_section) executed ${local_command_executed_via}${local_end_of_msg}."
     elif [[ "$local_command_type" == 'lazy' ]]; then
-      message --verbose "Lazy $local_event_type command ($local_expanded_command) ($local_section) executed $local_end_of_msg."
+      message --verbose "Lazy $local_event_type command ($local_expanded_command) ($local_section) executed ${local_command_executed_via}${local_end_of_msg}."
     fi
   fi
 }

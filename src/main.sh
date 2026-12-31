@@ -222,7 +222,6 @@ unset -f get_max_cpu_limit
 
 parse_config
 unset -f parse_config \
-get_realpath \
 simplify_bool
 unset max_cpu_limit
 
