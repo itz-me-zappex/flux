@@ -8,13 +8,14 @@ An advanced automation daemon for X11 desktops and window managers. Designed to 
 - [Dependencies](#dependencies)
   - [Arch Linux and derivatives](#arch-linux-and-derivatives)
   - [Debian and derivatives](#debian-and-derivatives)
-  - [Void Linux and derivatives](#void-linux-and-derivatives)
   - [Fedora and derivatives](#fedora-and-derivatives)
-  - [OpenSUSE Tumbleweed and derivatives](#opensuse-tumbleweed-and-derivatives)
+  - [OpenSUSE and derivatives](#opensuse-and-derivatives)
+  - [Void Linux and derivatives](#void-linux-and-derivatives)
 - [Building and installation](#building-and-installation)
   - [Arch Linux and derivatives](#arch-linux-and-derivatives-1)
   - [Debian and derivatives](#debian-and-derivatives-1)
   - [Fedora and derivatives](#fedora-and-derivatives-1)
+  - [OpenSUSE and derivatives](#opensuse-and-derivatives-1)
   - [Manual installation using release tarball](#manual-installation-using-release-tarball)
     - [Make options](#make-options)
     - [Make environment variables](#make-environment-variables)
@@ -23,6 +24,7 @@ An advanced automation daemon for X11 desktops and window managers. Designed to 
   - [Arch Linux and derivatives](#arch-linux-and-derivatives-2)
   - [Debian and derivatives](#debian-and-derivatives-2)
   - [Fedora and derivatives](#fedora-and-derivatives-2)
+  - [OpenSUSE and derivatives](#opensuse-and-derivatives-2)
   - [Uninstallation using `make`](#uninstallation-using-make)
   - [Cleaning up](#cleaning-up)
 - [Usage](#usage)
@@ -116,13 +118,6 @@ Daemon running handling already opened windows (`-H`) in verbose mode (`-v`) and
 
 **Build:** `libxres-dev` `libx11-dev` `libxext-dev` `x11proto-dev` `make` `gcc`
 
-### Void Linux and derivatives
-**Required:** `bash` `util-linux` `coreutils` `libXres` `libX11` `libXext` `xorgproto`
-
-**Optional:** `cpulimit` `MangoHud` `MangoHud-32bit` `libnotify` `pulseaudio-utils` `less`
-
-**Build:** `libXres-devel` `libX11-devel` `libXext-devel` `xorgproto` `make` `gcc`
-
 ### Fedora and derivatives
 **Required:** `bash` `util-linux` `coreutils` `libXres` `libX11` `libXext`
 
@@ -130,12 +125,19 @@ Daemon running handling already opened windows (`-H`) in verbose mode (`-v`) and
 
 **Build:** `libXres-devel` `libX11-devel` `libXext-devel` `xorg-x11-proto-devel` `make` `gcc`
 
-### OpenSUSE Tumbleweed and derivatives
+### OpenSUSE and derivatives
 **Required:** `bash` `util-linux` `coreutils` `libXRes1` `libX11-6` `libXext6`
 
 **Optional:** `cpulimit` `mangohud` `mangohud-32bit` `libnotify4` `pulseaudio-utils` `less`
 
 **Build:** `libXres-devel` `libX11-devel` `libXext-devel` `xorgproto-devel` `make` `gcc`
+
+### Void Linux and derivatives
+**Required:** `bash` `util-linux` `coreutils` `libXres` `libX11` `libXext` `xorgproto`
+
+**Optional:** `cpulimit` `MangoHud` `MangoHud-32bit` `libnotify` `pulseaudio-utils` `less`
+
+**Build:** `libXres-devel` `libX11-devel` `libXext-devel` `xorgproto` `make` `gcc`
 
 ## Building and installation
 ### Arch Linux and derivatives
@@ -235,6 +237,59 @@ dnf history list
 sudo dnf history undo <number>
 ```
 
+### OpenSUSE and derivatives
+#### Install toolset required to create RPM package
+```bash
+sudo zypper in rpmdevtools rpm-build
+```
+
+#### Clone this repository
+```bash
+git clone https://github.com/itz-me-zappex/flux.git
+```
+
+#### Create RPM tree for package
+```bash
+rpmdev-setuptree
+```
+
+#### Copy RPM spec file into tree
+##### For OpenSUSE Leap:
+```bash
+cp flux/packaging/opensuse/flux-leap.spec rpmbuild/SPECS/flux.spec
+```
+
+##### For OpenSUSE Tumbleweed:
+```bash
+cp flux/packaging/opensuse/flux-tumbleweed.spec rpmbuild/SPECS/flux.spec
+```
+
+#### Download source code
+```bash
+rpmdev-spectool -g rpmbuild/SPECS/flux.spec --sourcedir
+```
+
+#### Install build dependencies
+```bash
+sudo zypper in $(rpmspec -q --buildrequires rpmbuild/SPECS/flux.spec)
+```
+
+#### Build binary package
+```bash
+rpmbuild -bb rpmbuild/SPECS/flux.spec
+```
+
+#### Install built package
+**WARNING**: You need to figure out with file name, it differs depending on version and architecture, e.g.:
+```bash
+sudo zypper in rpmbuild/RPMS/x86_64/flux-1.34.5-leap.1610.x86_64.rpm
+```
+
+#### Remove useless packages installed during building
+```bash
+sudo zypper rm $(rpmspec -q --buildrequires rpmbuild/SPECS/flux.spec)
+```
+
 ### Manual installation using release tarball
 Use this method if you use other distro. Make sure you have installed dependencies as described [here](#dependencies) before continue.
 
@@ -307,21 +362,23 @@ sudo usermod -aG flux "$USER"
 
 ## Uninstallation
 ### Arch Linux and derivatives
-#### Execute following
 ```bash
 sudo pacman -Rns flux
 ```
 
 ### Debian and derivatives
-#### Execute following
 ```bash
 sudo apt autopurge flux
 ```
 
 ### Fedora and derivatives
-#### Execute following
 ```bash
 sudo dnf remove flux
+```
+
+### OpenSUSE and derivatives
+```bash
+sudo zypper rm flux
 ```
 
 ### Uninstallation using `make`
