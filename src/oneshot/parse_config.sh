@@ -280,7 +280,7 @@ parse_config(){
           command )
             config_key_command_map["$local_section"]="$local_config_value"
             unset is_section_blank_map["$local_section"]
-            config_keys_order_map["$local_section"]+=" $config_line_count.exec-command"
+            config_keys_order_map["$local_section"]+=" $config_line_count.command"
             config_key_regexp_command_map["$local_section"]="$local_regexp"
           ;;
           mangohud-source-config | mangohud-config )
