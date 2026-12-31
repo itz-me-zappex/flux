@@ -277,6 +277,11 @@ unset -f validate_sched
 check_x11
 unset -f check_x11
 
+# Warn user if running as root
+if (( UID == 0 )); then
+  message --warning "Running daemon as root is neither officially supported nor recommended!"
+fi
+
 # Read events from 'flux-listener' binary
 flux-listener > "$flux_listener_fifo_path" &
 flux_listener_pid="$!"
