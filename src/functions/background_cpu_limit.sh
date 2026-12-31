@@ -1,4 +1,4 @@
-# To set CPU limit using 'cpulimit' tool on unfocus event
+# To set CPU limit using 'limitcpu'/'cpulimit' tool on unfocus event
 background_cpu_limit(){
   local local_unfocus_limits_delay="${config_key_unfocus_limits_delay_map["$passed_section"]}"
   local local_cpu_limit="${config_key_unfocus_cpu_limit_map["$passed_section"]}"
@@ -32,15 +32,15 @@ background_cpu_limit(){
       message --info "Process '$passed_process_name' ($passed_pid) CPU limited to $local_cpu_limit% after $local_unfocus_limits_delay second(s) on window ($passed_window_xid) unfocus event."
     fi
 
-    cpulimit --lazy --limit="$local_real_cpu_limit" --pid="$passed_pid" > /dev/null 2>&1 &
+    "$cpulimit_impl" --lazy --limit="$local_real_cpu_limit" --pid="$passed_pid" > /dev/null 2>&1 &
     local local_cpulimit_pid="$!"
 
     # Set 'SCHED_FIFO' to improve interval stability between interrupts
     if [[ -n "$sched_realtime_is_supported" ]]; then
       if ! chrt --fifo --pid 1 "$local_cpulimit_pid" > /dev/null 2>&1; then
-        message --warning "Unable to change scheduling policy to 'FIFO' for 'cpulimit' ($local_cpulimit_pid) hooked to process '$passed_process_name' ($passed_pid) of window ($passed_window_xid)!"
+        message --warning "Unable to change scheduling policy to 'FIFO' for '$cpulimit_impl' ($local_cpulimit_pid) hooked to process '$passed_process_name' ($passed_pid) of window ($passed_window_xid)!"
       else
-        message --verbose "Scheduling policy of 'cpulimit' ($local_cpulimit_pid) hooked to process '$passed_process_name' ($passed_pid) of window ($passed_window_xid) changed to 'FIFO'."
+        message --verbose "Scheduling policy of '$cpulimit_impl' ($local_cpulimit_pid) hooked to process '$passed_process_name' ($passed_pid) of window ($passed_window_xid) changed to 'FIFO'."
       fi
     fi
 

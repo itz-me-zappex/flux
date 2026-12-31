@@ -13,7 +13,7 @@ validate_sched(){
     chrt --idle --pid 0 "$local_sleep_pid" > /dev/null 2>&1
     if ! chrt --other --pid 0 "$local_sleep_pid" > /dev/null 2>&1; then
       message --warning "Daemon has insufficient rights to change scheduling policies!"
-      message --warning "To make 'unfocus-sched-idle' config key work and apply optimizations to 'cpulimit' and 'flux-grab-cursor', add your user to 'flux' group and reboot!"
+      message --warning "To make 'unfocus-sched-idle' config key work and apply optimizations to 'limitcpu'/'cpulimit' and 'flux-grab-cursor', add your user to 'flux' group and reboot!"
     else
       sched_change_is_supported='1'
     fi
@@ -28,7 +28,7 @@ validate_sched(){
       # This message will appear in case user configured '/etc/security/limits.conf'
       # manually and did not allow realtime policies
       message --warning "Daemon has insufficient rights to support 'RR' and 'FIFO' scheduling policies!"
-      message --warning "Optimizations to 'cpulimit' and 'flux-grab-cursor' processes will not be applied!"
+      message --warning "Optimizations to 'limitcpu'/'cpulimit' and 'flux-grab-cursor' processes will not be applied!"
     else
       sched_realtime_is_supported='1'
     fi

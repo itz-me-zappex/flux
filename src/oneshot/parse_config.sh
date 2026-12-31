@@ -154,9 +154,21 @@ parse_config(){
             config_key_regexp_owner_map["$local_section"]="$local_regexp"
           ;;
           unfocus-cpu-limit | cpu-limit )
-            if ! command -v cpulimit > /dev/null 2>&1; then
-              message --warning "$local_line_count_msg Config key '$local_config_key'$local_section_msg requires 'cpulimit' command which is missing!"
+            # Prefer modern LimitCPU project over abandoned CPULimit one
+            # https://wiki.archlinux.org/title/Improving_performance#LimitCPU
+            # or (snapshot)
+            # https://wiki.archlinux.org/index.php?title=Improving_performance&oldid=892999#LimitCPU
+            if command -v limitcpu > /dev/null 2>&1; then
+              cpulimit_impl='limitcpu'
+            elif command -v cpulimit > /dev/null 2>&1; then
+              cpulimit_impl='cpulimit'
+            fi
+
+            # Warning displayed every time config key appears
+            if [[ -z "$cpulimit_impl" ]]; then
+              message --warning "$local_line_count_msg Config key '$local_config_key'$local_section_msg requires 'limitcpu'/'cpulimit' command!"
               (( parse_config_error_count++ ))
+              cpulimit_impl='cpulimit' # just in case
             fi
 
             config_key_unfocus_cpu_limit_map["$local_section"]="${local_config_value/%\%/}"
