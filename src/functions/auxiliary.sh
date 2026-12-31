@@ -75,6 +75,10 @@ exec_on_event(){
     local local_expanded_command="${local_expanded_command//\'/\\\'}"
     local local_expanded_command="${local_expanded_command//\"/\\\"}"
 
+    # To prevent executions from `` and $() while displaying command
+    local local_expanded_command="${local_expanded_command//'$('/'\$('}"
+    local local_expanded_command="${local_expanded_command//'`'/'\`'}"
+
     # The only one way I'm aware of which can replace variables with
     # their values, even SPEs
     local local_expanded_command="$(bash -c "echo \"$local_expanded_command\"")"
