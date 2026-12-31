@@ -54,12 +54,33 @@ exec_on_event(){
     return 0
   fi
 
-  # Run command separately from daemon in background
-  passed_section='' \
-  passed_event_command='' \
-  passed_end_of_msg='' \
-  nohup setsid bash -c "$passed_event_command" > /dev/null 2>&1 &
+  # Figure out with whether spawn shell or not
+  local local_get_realpath_result
+  get_realpath "$passed_event_command"
+  if [[ -f "$local_get_realpath_result" &&
+        -x "$local_get_realpath_result" ]]; then
+    # Do not spawn shell if command is path to executable
+    local passed_event_command="$local_get_realpath_result"
+  else
+    # Do not spawn shell if command is executable in '$PATH'
+    if [[ "$(LC_ALL=C type -a "$passed_event_command" 2>/dev/null)" != *' is /'* ]]; then
+      local local_spawn_shell='1'
+      local local_command_executed_via='via shell '
+    fi
+  fi
 
+  # Run command separately from daemon in background
+  if [[ -z "$local_spawn_shell" ]]; then
+    passed_section='' \
+    passed_event_command='' \
+    passed_end_of_msg='' \
+    nohup setsid "$passed_event_command" > /dev/null 2>&1 &
+  else
+    passed_section='' \
+    passed_event_command='' \
+    passed_end_of_msg='' \
+    nohup setsid bash -c "$passed_event_command" > /dev/null 2>&1 &
+  fi
   disown "$!" > /dev/null 2>&1
 
   if [[ -n "$verbose" ]]; then
@@ -77,9 +98,9 @@ exec_on_event(){
 
     # Notify user about execution
     if [[ "$passed_command_type" == 'default' ]]; then
-      message --verbose "${passed_event_type^} command ($local_expanded_command) ($passed_section) executed $passed_end_of_msg."
+      message --verbose "${passed_event_type^} command ($local_expanded_command) ($passed_section) executed ${local_command_executed_via}${passed_end_of_msg}."
     elif [[ "$passed_command_type" == 'lazy' ]]; then
-      message --verbose "Lazy $passed_event_type command ($local_expanded_command) ($passed_section) executed $passed_end_of_msg."
+      message --verbose "Lazy $passed_event_type command ($local_expanded_command) ($passed_section) executed ${local_command_executed_via}${passed_end_of_msg}."
     fi
   fi
 }
