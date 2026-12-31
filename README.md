@@ -372,9 +372,14 @@ rm "$XDG_CONFIG_HOME/flux.ini"
 sudo rm '/etc/flux.ini'
 ```
 
+#### Remove user from group
+```bash
+sudo usermod -rG flux "$USER"
+```
+
 #### Remove group from system
 ```bash
-sudo groupdel flux
+sudo groupdel -f flux
 ```
 
 ## Usage
