@@ -63,7 +63,7 @@ exec_on_event(){
     local passed_event_command="$local_get_realpath_result"
   else
     # Do not spawn shell if command is executable in '$PATH'
-    if [[ "$(LC_ALL=C type -a "$passed_event_command" 2>/dev/null)" != *' is /'* ]]; then
+    if ! type -P "$passed_event_command" > /dev/null 2>&1; then
       local local_spawn_shell='1'
       local local_command_executed_via='via shell '
     fi
