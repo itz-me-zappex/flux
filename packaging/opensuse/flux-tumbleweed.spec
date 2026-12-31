@@ -1,6 +1,6 @@
 Name:           flux
 Version:        1.34.5
-Release:        tumbleweed.%{?suse_version}
+Release:        1.tumbleweed.%{?suse_version}
 Summary:        Advanced daemon for X11 desktops and window managers
 
 License:        GPL-3.0-only
