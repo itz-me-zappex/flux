@@ -166,13 +166,6 @@ echo "Group 'flux' has been created, you may want to add your user to there by '
 EOF
 chmod 0755 "$package/DEBIAN/postinst"
 
-msg_info "Creating post remove script for package..."
-cat << "EOF" > "$package/DEBIAN/postrm"
-groupdel flux
-echo "Group 'flux' has been removed."
-EOF
-chmod 0755 "$package/DEBIAN/postrm"
-
 msg_info "Installing into package tree..."
 cd "flux-$version"
 if ! PREFIX="../$package" make install; then
