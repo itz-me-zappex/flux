@@ -282,7 +282,7 @@ rpmbuild -bb rpmbuild/SPECS/flux.spec
 #### Install built package
 **WARNING**: You need to figure out with file name, it differs depending on version and architecture, e.g.:
 ```bash
-sudo zypper in rpmbuild/RPMS/x86_64/flux-1.34.5-leap.1610.x86_64.rpm
+sudo zypper in rpmbuild/RPMS/x86_64/flux-1.34.5-1.leap.1610.x86_64.rpm
 ```
 
 #### Remove useless packages installed during building
