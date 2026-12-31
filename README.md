@@ -105,7 +105,7 @@ Daemon running handling already opened windows (`-H`) in verbose mode (`-v`) and
 ### Arch Linux and derivatives
 **Required:** `bash` `util-linux` `coreutils` `libxres` `libx11` `libxext` `xorgproto`
 
-**Optional:** `cpulimit` `mangohud` `lib32-mangohud` `libnotify` `libpulse` `less`
+**Optional:** `limitcpu` `mangohud` `lib32-mangohud` `libnotify` `libpulse` `less` (you may want legacy `cpulimit` over modern `limitcpu`, both available in AUR)
 
 **Build:** `libxres` `libx11` `libxext` `xorgproto` `make` `gcc`
 
@@ -155,20 +155,6 @@ makepkg -sric
 #### Remove useless packages installed during building
 ```bash
 sudo pacman -Rns $(pacman -Qttdq)
-```
-
-#### Optional `cpulimit` dependency (AUR)
-```bash
-git clone https://aur.archlinux.org/cpulimit.git
-```
-```bash
-cd cpulimit
-```
-```bash
-makepkg -sric
-```
-```bash
-cd ..
 ```
 
 ### Debian and derivatives
