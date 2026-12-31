@@ -69,6 +69,10 @@ exec_on_event(){
     local local_expanded_command="${local_expanded_command//\'/\\\'}"
     local local_expanded_command="${local_expanded_command//\"/\\\"}"
 
+    # To prevent executions from `` and $() while displaying command
+    local local_expanded_command="${local_expanded_command//'$('/'\$('}"
+    local local_expanded_command="${local_expanded_command//'`'/'\`'}"
+
     local local_expanded_command="$(bash -c "echo \"$local_expanded_command\"")"
 
     # Notify user about execution
