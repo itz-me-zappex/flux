@@ -2,8 +2,3 @@ post_install(){
   groupadd -r flux
   echo "Group 'flux' has been created, you may want to add your user to there by 'sudo usermod -aG flux \$USER' to bypass scheduling policy changing restrictions."
 }
-
-post_remove(){
-  groupdel flux
-  echo "Group 'flux' has been removed."
-}
