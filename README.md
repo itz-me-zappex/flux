@@ -330,7 +330,7 @@ make
 sudo make install
 ```
 
-#### Install `10-flux.conf` to `/etc/limits.d`
+#### Install `10-flux.conf` to `/etc/security/limits.d`
 Needed for `flux` group users to bypass scheduling policy change limitations.
 ```bash
 sudo install -Dm644 '10-flux.conf' '/etc/security/limits.d/'
