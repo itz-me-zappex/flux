@@ -28,7 +28,7 @@ An advanced automation daemon for X11 desktops and window managers. Designed to 
 - [Usage](#usage)
   - [List of available options](#list-of-available-options)
   - [Colorful output](#colorful-output)
-  - [Startup](#startup)
+  - [Startup examples](#startup-examples)
   - [Autostart](#autostart)
 - [Configuration](#configuration)
   - [Config path](#config-path)
@@ -439,15 +439,19 @@ flux -tT '(\e[1;4;36m%d.%m.%Y\e[0m \e[1;4;31m%H:%M:%S\e[0m)'
 
 Now you have timestamp with bold and underlined text with cyan date and red time. Order or count of ANSI escape sequences does not matter, so you can turn timestamps into freaking rainbow without causing explosion of the Sun. Same is applicable to prefixes. If you do not like `\e` for whatever reason, you can use either `\033`, `\u001b` or `\x1b` instead, those are handled registry independently. More about colors and ANSI escape sequences you can find on `https://www.shellhacks.com/bash-colors` or on another website.
 
-### Startup
+### Startup examples
 #### Foreground
+Running daemon handling already opened windows (`-H`) displaying timestamps (`-t`) in verbose mode (`-v`):
+
 ```bash
 flux -Hvt
 ```
 
 #### Background
+Running daemon handling already opened windows (`-H`) displaying timestamps (`-t`) while writing to previously wiped (`-L`) log file (`-l`):
+
 ```bash
-flux -HtLl ~/.flux.log & exit
+flux -HtLl ~/.flux.log & disown ; exit
 ```
 
 Running daemon as root also possible, but that feature almost useless and **UNSAFE**.
