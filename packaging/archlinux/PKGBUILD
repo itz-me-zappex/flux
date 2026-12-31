@@ -23,7 +23,8 @@ depends=(
   'xorgproto'
 )
 optdepends=(
-  'cpulimit: CPU limit support'
+  'limitcpu: CPU limit support'
+  'cpulimit: CPU limit support (legacy)'
   'mangohud: FPS limit support'
   'lib32-mangohud: FPS limit support (32-bit)'
   'libnotify: notifications support'
