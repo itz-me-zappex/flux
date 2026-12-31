@@ -511,7 +511,7 @@ As INI is not standartized, I should mention all supported features here.
 | `group` | Specify group from which section supposed to inherit rules. Group declaration should begin with `@` symbol in both its section name and in value of `group` key. |
 
 #### Scripting
-All commands run via Bash with `nohup setsid` and will not be killed on daemon exit, output is hidden to avoid mess, so consider to redirect output to expected place if you need output of specific command.
+Daemon runs commands with `nohup setsid`, so continuously running processes will not be killed on daemon termination. To reduce overhead, Bash instances are not spawned for commands that are either just a path to an executable (e.g. `exec-focus = ~/script.lua`, relative paths are handled by daemon before execution) or an executable from `$PATH` (e.g. `lazy-exec-unfocus = redshift`). Passing arguments to command, using `&&`/`;`/`||`/`>`/`>>`/`<<<`/`|` etc. will spawn Bash instance. If command is both executable in `$PATH` and built into Bash, then one from `$PATH` will be invoked if nothing specified after, otherwise - Bash's built-in one. Output of commands is hidden to avoid mess in both terminal and log file, so consider to redirect output of specific command to expected place if really needed.
 
 | Key | Description |
 |-----|-------------|
